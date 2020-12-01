@@ -119,13 +119,13 @@ for line in file: \
     users_paramaters['employee_id'] = users_paramaters_list[1] \
     users_paramaters['display_name'] = users_paramaters_list[2] \
     On appelle la fonction create_user pour associer les paramètres contenus dans le fichier texte et on active le profil \
-    create_user(users_paramaters['username'],users_paramaters['employee_id'],users_paramaters['display_name'],active=True) \
+    create_user(users_paramaters['username'],users_paramaters['employee_id'],users_paramaters['display_name'],active=True) 
 
 On ferme le fichier \
 file.close()
 
 Et on met le système en pause afin de voir le retour du script \
-os.system("pause") \
+os.system("pause") 
 
 Si le script est correctement écrit, vous devriez avoir ce retour dans 'cmd' \
 dsadd réussite:CN=jdoe,OU=All,OU=Domain_Users,DC=ledomaine,DC=com \
