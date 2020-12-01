@@ -54,11 +54,11 @@ def create_user(username, employee_id, display_name, active=False): \
     :param display_name: \
     :param active: \
     :return: \
-    """
-    if active:
-        disabled = 'no'
-    else:
-        disabled = 'yes' 
+    """ \
+    if active: \
+        disabled = 'no' \
+    else: \
+        disabled = 'yes' \
 
 Le module datetime donnera la date et l'heure auxquelles l'utilisateur a été créé dans la description du profil. \
 Et nous déclarons le mot de par défaut de l'utilisateur. \
