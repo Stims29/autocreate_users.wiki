@@ -70,7 +70,7 @@ Nous déclarons le dn (Distinguished Name) qui sera donc le 'username' dans l'OU
     groups = '"cn=All,{}" '.format(groups_ou) \
 Remarque : Vous pouvez modifier selon les besoins
 
-Nous déclarons, ensuite, la commande à utiliser
+Nous déclarons, ensuite, la commande à utiliser \
     command = 'dsadd user ' \
               '{} ' \
               '-samid "{}" ' \
@@ -95,7 +95,7 @@ Nous déclarons, ensuite, la commande à utiliser
                 default_password,
                 groups,
                 )
-Nous envoyons la commande à 'cmd'
+Nous envoyons la commande à 'cmd' \
      os.system(command)
 
 
