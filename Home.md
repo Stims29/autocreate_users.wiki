@@ -47,7 +47,7 @@ groups_ou = 'OU=Domain_Users_Groups,{}'.format(domain_controller)
 Nous allons demander à la fonction d'envoyer à 'cmd' la création d'un utilisateur via la commande 'dsadd user' avec les paramètres 'username', 'employee_id', 'display_name'. le boléen 'active' sera 'False' par défaut. 
 
 def create_user(username, employee_id, display_name, active=False): \
-    """
+    """ \
     Créé un nouvel utilisateur dans l'AD \
     :param username: \
     :param employee_id: \
