@@ -16,7 +16,7 @@ Ce module informera sur la date et l'heure auxquelles les utilisateurs ont été
 Le module os:
 Le module os servira pour l'envoie de la commande 'dsadd user' avec ses paramètre vers le DOS(cmd). Il peut également pour se positionner dans le répertoire du projet.
 
-## 2.Le 1er bloc pour initialiser la connexion à l'AD via ldap.
+## 2. Le 1er bloc pour initialiser la connexion à l'AD via ldap.
 Le script est lancé depuis le serveur disposant lui-même du service Active Directory. Vous pouvez tester votre connexion ldap depuis internet explorer en entrant l'adresse de votre serveur avec le protocole ldap, ici: ldap://127.0.0.1
 
 conn = ldap.initialize('ldap://127.0.0.1')
@@ -30,4 +30,72 @@ conn.set_option(ldap.OPT_REFERRALS, 0)
 Nous nous connectons avec le compte Administrateur et son mot de passe.
 conn.simple_bind_s('Administrateur@ledomaine.com','password')
 
-## 3.
+## 3. La déclaration du domaine et des OU (Unité Organisationnelle)
+Le domaine controller sur lequel nous allons ajouter nos utilisateurs \
+ici ledomaine.com \
+domain_controller = 'DC=ledomaine,DC=com'
+
+L'OU dans laquelle nos utilisateurs vont être créés
+Ici, ce sera dans l'OU 'All' de l'OU Domain_Users
+users_ou = 'OU=All,OU=Domain_Users,{}'.format(domain_controller)
+
+L'OU dans laquelle se trouve le groupe utilisateurs
+ici, Domain_Users_Groups \
+groups_ou = 'OU=Domain_Users_Groups,{}'.format(domain_controller)
+
+## 4. Création de la fonction 'create_user' avec ses paramètres
+Nous allons demander à la fonction d'envoyer à 'cmd' la création d'un utilisateur via la commande 'dsadd user' avec les paramètres 'username', 'employee_id', 'display_name'. le boléen 'active' sera 'False' par défaut. 
+
+def create_user(username, employee_id, display_name, active=False):
+    """
+    Créé un nouvel utilisateur dans l'AD
+    :param username:
+    :param employee_id:
+    :param display_name:
+    :param active:
+    :return:
+    """
+    if active:
+        disabled = 'no'
+    else:
+        disabled = 'yes' 
+
+Le module datetime donnera la date et l'heure auxquelles l'utilisateur a été créé dans la description du profil. \
+Et nous déclarons le mot de par défaut de l'utilisateur. \
+    description = "Utilisateur ajouté par script python le  {}".format(datetime.datetime.now())
+    default_password = 'P@55worD'
+
+Nous déclarons le dn (Distinguished Name) qui sera donc le 'username' dans l'OU 'All' et le groups dans le groupe 'All'
+    dn = '"CN={},{}"'.format(username, users_ou)
+    groups = '"cn=All,{}" '.format(groups_ou)
+Remarque : Vous pouvez modifier selon les besoins
+
+Nous déclarons, ensuite, la commande à utiliser
+    command = 'dsadd user ' \
+              '{} ' \
+              '-samid "{}" ' \
+              '-upn "{}" ' \
+              '-display "{}" ' \
+              '-empid "{}" ' \
+              '-desc "{}" ' \
+              '-disabled {} ' \
+              '-pwd {} ' \
+              '-mustchpwd yes ' \
+              '-pwdneverexpires no ' \
+              '-memberof {} ' \
+              '-acctexpires never ' \
+              ''.format(
+                dn,
+                username,
+                username,
+                display_name,
+                employee_id,
+                description,
+                disabled,
+                default_password,
+                groups,
+                )
+Nous envoyons la commande à 'cmd'
+     os.system(command)
+
+
