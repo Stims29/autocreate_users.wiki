@@ -7,7 +7,7 @@ Il est également possible de modifier le script pour utiliser les paramètres v
 
 ## 1. Importer les modules nécessaires au bon fonctionnement du script.
 Le module ldap-python:
-Ce module va initialiser une connexion avec l'active afin de pouvoir la modifier. Il est impératif de se connecter avec le compte Administrateur pour les modification de l'AD. 
+Ce module va initialiser une connexion avec l'active afin de pouvoir la modifier. Il est impératif de se connecter avec le compte Administrateur pour les modification de l'AD. \
 https://www.python-ldap.org/en/python-ldap-3.3.0/installing.html
 
 Le module datetime:
