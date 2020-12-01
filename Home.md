@@ -95,6 +95,7 @@ Nous déclarons, ensuite, la commande à utiliser \
                 default_password,
                 groups,
                 )
+
 Nous envoyons la commande à 'cmd' \
      os.system(command)
 
