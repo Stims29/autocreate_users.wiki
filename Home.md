@@ -62,8 +62,8 @@ def create_user(username, employee_id, display_name, active=False): \
 
 Le module datetime donnera la date et l'heure auxquelles l'utilisateur a été créé dans la description du profil. \
 Et nous déclarons le mot de par défaut de l'utilisateur. \
-    description = "Utilisateur ajouté par script python le  {}".format(datetime.datetime.now())
-    default_password = 'P@55worD'
+    description = "Utilisateur ajouté par script python le  {}".format(datetime.datetime.now()) \
+    default_password = 'P@55worD' \
 
 Nous déclarons le dn (Distinguished Name) qui sera donc le 'username' dans l'OU 'All' et le groups dans le groupe 'All'
     dn = '"CN={},{}"'.format(username, users_ou)
