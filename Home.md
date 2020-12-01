@@ -66,8 +66,8 @@ Et nous déclarons le mot de par défaut de l'utilisateur. \
     default_password = 'P@55worD' 
 
 Nous déclarons le dn (Distinguished Name) qui sera donc le 'username' dans l'OU 'All' et le groups dans le groupe 'All'
-    dn = '"CN={},{}"'.format(username, users_ou)
-    groups = '"cn=All,{}" '.format(groups_ou)
+    dn = '"CN={},{}"'.format(username, users_ou) \
+    groups = '"cn=All,{}" '.format(groups_ou) \
 Remarque : Vous pouvez modifier selon les besoins
 
 Nous déclarons, ensuite, la commande à utiliser
