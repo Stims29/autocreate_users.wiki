@@ -99,4 +99,13 @@ Nous déclarons, ensuite, la commande à utiliser \
 Nous envoyons la commande à 'cmd' \
      os.system(command)
 
+## 5. Récupérer les paramètres dans un fichier texte(.txt)
+On se positionne dans le répertoire où se trouve le script et le fichier .txt ouis on ouvre le fichier .txt
+os.chdir(r'C:/Users/Administrateur/Documents/autocreate_users')
+file = open('users.txt', 'rt')
+
+le fichier .txt devra être écrit de la manière suivante:\
+jdoe,Commercial,John Doe \
+jadoe,Comptable,Jane Doe \
+
 
